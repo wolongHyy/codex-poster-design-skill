@@ -1,0 +1,35 @@
+# Codex 海报设计 Skill
+
+一个可复用的 Codex Agent Skill:在用户提供的海报底模板上嵌入中文文案,输出有设计感、中文不乱码的海报 PNG + JPG。
+
+## 适用场景
+
+- 用户提供海报底模板图片和一段文案,要求按模板排版嵌字。
+- 电竞/游戏俱乐部宣传海报(如 VOID 电竞"猎杀XX单"、价目表、玩法规则海报)。
+- 需要保证中文不出现口字、乱码、缺字的纯文字海报。
+
+## 核心思路
+
+1. 用 Pillow 测量模板,定位文字面板和需要避开的装饰元素。
+2. 用 HTML + CSS 排版,画布尺寸 = 模板像素尺寸,文字层绝对定位进面板。
+3. 用 playwright-core 驱动本机 Edge 无头渲染,输出与模板同尺寸的 PNG。
+4. 用 Pillow 转 JPG,再逐项验收(尺寸、乱码、越界、遮挡)。
+
+## 目录结构
+
+```text
+poster-design/
+|-- SKILL.md
+|-- agents/openai.yaml
+|-- scripts/render_poster.js
+`-- references/chinese-poster-workflow.md
+```
+
+## 渲染脚本用法
+
+```powershell
+$env:NODE_PATH="D:\codex_uitest\node_modules"
+node "D:\CodexSkills\poster-design\scripts\render_poster.js" "<输入.html>" "<输出.png>" 1773 2364
+```
+
+详细步骤见 `references/chinese-poster-workflow.md`。

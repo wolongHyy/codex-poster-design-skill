@@ -1,0 +1,4 @@
+interface:
+  display_name: "海报设计"
+  short_description: "中文电竞海报:模板嵌字、无乱码渲染、PNG+JPG 输出"
+  default_prompt: "参考模板图和文案,设计一张中文不乱码的电竞海报"
