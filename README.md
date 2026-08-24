@@ -11,9 +11,9 @@
 ## 核心思路
 
 1. 用 Pillow 测量模板,定位文字面板和需要避开的装饰元素。
-2. 用 HTML + CSS 排版,画布尺寸 = 模板像素尺寸,文字层绝对定位进面板。
+2. 先按设计审美指南确定主角、色彩、风格语言,再用 HTML + CSS 排版,画布尺寸 = 模板像素尺寸,文字层绝对定位进面板。
 3. 用 playwright-core 驱动本机 Edge 无头渲染,输出与模板同尺寸的 PNG。
-4. 用 Pillow 转 JPG,再逐项验收(尺寸、乱码、越界、遮挡)。
+4. 用 Pillow 转 JPG,再逐项验收(尺寸、乱码、越界、遮挡、审美层级)。
 
 ## 目录结构
 
@@ -22,7 +22,9 @@ poster-design/
 |-- SKILL.md
 |-- agents/openai.yaml
 |-- scripts/render_poster.js
-`-- references/chinese-poster-workflow.md
+`-- references/
+    |-- chinese-poster-workflow.md
+    `-- design-aesthetics.md
 ```
 
 ## 渲染脚本用法
