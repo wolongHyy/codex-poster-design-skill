@@ -1,0 +1,7 @@
+﻿# Local work scratch dirs
+_work/
+*.bak
+
+# OS
+Thumbs.db
+.DS_Store
